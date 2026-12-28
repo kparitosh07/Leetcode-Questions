@@ -1,10 +1,13 @@
 class Solution(object):
     def numIdenticalPairs(self, nums):
+        freq = {}
         ans = 0
-        for i in set(nums):
-            n = nums.count(i)
-            ans += n*(n-1)//2
-
+        for i in nums:
+            if i in freq:
+                ans += freq[i]
+                freq[i]+=1
+            else:
+                freq[i]=1
         return ans
 
 # Synced seamlessly with LeetHub Pro
